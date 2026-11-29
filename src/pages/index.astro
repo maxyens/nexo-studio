@@ -1,0 +1,267 @@
+---
+const services = [
+  { number: '01', title: 'Diseño web UI/UX', description: 'Interfaces modernas, claras y centradas en las personas. Diseñamos experiencias que transmiten confianza y convierten visitas en oportunidades.', image: `${base}images/web-design.svg`, alt: 'Ilustración de diseño de una página web' },
+  { number: '02', title: 'Desarrollo web', description: 'Sitios rápidos, adaptables y fáciles de mantener. Construimos desde landing pages hasta sitios corporativos con tecnología moderna.', image: `${base}images/development.svg`, alt: 'Ilustración de código y desarrollo web' },
+  { number: '03', title: 'SEO y optimización', description: 'Una base técnica sólida para buscadores: estructura semántica, metadatos, rendimiento, accesibilidad y buenas prácticas.', image: `${base}images/seo.svg`, alt: 'Ilustración de analítica y posicionamiento SEO' },
+];
+const year = new Date().getFullYear();
+const base = import.meta.env.BASE_URL;
+const siteUrl = `https://TU-USUARIO.github.io${base}`;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta name="description" content="Diseño y desarrollo web profesional: sitios modernos, rápidos, responsive y optimizados para buscadores. Convirtamos tu idea en una experiencia digital." />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="canonical" href={siteUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="Nexo Studio | Diseño y desarrollo web profesional" />
+    <meta property="og:description" content="Creamos experiencias digitales modernas, rápidas y preparadas para crecer." />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:image" content={`${siteUrl}/images/web-design.svg`} />
+    <title>Nexo Studio | Diseño y desarrollo web profesional</title>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      name: 'Nexo Studio',
+      description: 'Servicios de diseño, desarrollo y optimización web.',
+      url: siteUrl,
+      areaServed: { '@type': 'Country', name: 'Perú' },
+      serviceType: ['Diseño web UI/UX', 'Desarrollo web', 'SEO técnico']
+    })} />
+    <style is:global>
+      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+      :root{--ink:#20243a;--muted:#68708a;--purple:#635bff;--mint:#a9f4d0;--paper:#f7f8fc;--line:#e8eaf2;--white:#fff}
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth;scroll-padding-top:90px}
+      body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+      a{color:inherit;text-decoration:none}
+      button{font:inherit}
+      .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+      .site-header{height:82px;display:flex;align-items:center;border-bottom:1px solid rgba(32,36,58,.06);background:rgba(247,248,252,.88);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
+      .nav{display:flex;align-items:center;justify-content:space-between;gap:28px}
+      .brand{display:flex;align-items:center;gap:11px;font:800 19px 'Manrope',sans-serif;letter-spacing:-.7px}
+      .brand-mark{width:34px;height:34px;border-radius:11px;background:var(--purple);display:grid;place-items:center;color:white;font-size:18px}
+      .nav-links{display:flex;align-items:center;gap:34px;color:#626981;font-size:14px;font-weight:600}
+      .nav-links a:hover{color:var(--purple)}
+      .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:10px;background:var(--purple);color:white;font-weight:700;font-size:14px;box-shadow:0 8px 20px #635bff26;transition:transform .2s,box-shadow .2s}
+      .nav-cta:hover,.button:hover{transform:translateY(-2px);box-shadow:0 12px 25px #635bff35}
+      .menu-toggle{display:none;border:0;background:white;border-radius:9px;padding:9px;color:var(--ink)}
+      .hero{padding:94px 0 88px;overflow:hidden}
+      .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:60px}
+      .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #e6e5ff;background:#f0efff;color:#5d55ec;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.4px}
+      .eyebrow:before{content:'';width:7px;height:7px;border-radius:50%;background:#21b887;box-shadow:0 0 0 4px #21b88720}
+      h1,h2,h3{font-family:'Manrope',sans-serif;letter-spacing:-1.6px}
+      h1{font-size:clamp(42px,5.2vw,66px);line-height:1.08;margin:23px 0 22px;font-weight:800;max-width:650px}
+      .gradient{color:var(--purple)}
+      .hero-copy{font-size:17px;line-height:1.8;color:var(--muted);max-width:550px;margin:0 0 30px}
+      .hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+      .text-link{font-weight:700;font-size:14px;color:var(--ink);display:inline-flex;align-items:center;gap:9px}
+      .text-link span{font-size:20px;color:var(--purple)}
+      .hero-visual{position:relative}
+      .visual-frame{background:linear-gradient(145deg,#eeedff,#e4faf1);border-radius:32px;padding:25px;position:relative}
+      .visual-frame img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 20px #28284b12)}
+      .float-card{position:absolute;right:-15px;bottom:25px;background:white;border:1px solid #edf0f5;border-radius:15px;padding:14px 17px;box-shadow:0 15px 40px #24294a14;display:flex;align-items:center;gap:12px}
+      .float-icon{width:38px;height:38px;border-radius:11px;background:#e8faf2;display:grid;place-items:center;color:#14966a;font-size:20px}
+      .float-card strong{display:block;font:700 13px 'Manrope'}
+      .float-card small{color:var(--muted);font-size:11px}
+      .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:23px 0}
+      .trust-inner{display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}
+      .trust-label{font-size:12px;font-weight:700;color:#969bb0;text-transform:uppercase;letter-spacing:1px}
+      .trust-item{font:800 15px 'Manrope';color:#9298ad;letter-spacing:-.3px}
+      .section{padding:100px 0}
+      .section-head{max-width:650px;margin-bottom:48px}
+      .kicker{font-size:12px;color:var(--purple);font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+      h2{font-size:clamp(32px,4vw,46px);line-height:1.15;margin:13px 0 15px}
+      .section-intro{font-size:16px;line-height:1.8;color:var(--muted);margin:0}
+      .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+      .service-card{background:white;border:1px solid var(--line);border-radius:19px;padding:22px;transition:transform .2s,box-shadow .2s}
+      .service-card:hover{transform:translateY(-6px);box-shadow:0 18px 45px #20243a0d}
+      .service-image{height:190px;border-radius:13px;background:#f5f5ff;display:grid;place-items:center;overflow:hidden;margin-bottom:22px}
+      .service-image img{width:100%;height:100%;object-fit:contain;padding:8px}
+      .service-number{font-size:11px;font-weight:800;color:var(--purple);letter-spacing:1px}
+      .service-card h3{font-size:21px;margin:9px 0}
+      .service-card p{font-size:14px;line-height:1.75;color:var(--muted);margin:0}
+      .process{background:#22263b;color:white}
+      .process .section-intro{color:#b7bbce}
+      .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:48px}
+      .step{border-top:1px solid #484c62;padding-top:19px}
+      .step-num{color:#a9f4d0;font:800 13px 'Manrope'}
+      .step h3{font-size:18px;letter-spacing:-.5px;margin:16px 0 9px}
+      .step p{color:#b7bbce;font-size:13px;line-height:1.7;margin:0}
+      .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:75px;align-items:center}
+      .about-panel{background:#eeedff;border-radius:24px;padding:34px;min-height:310px;display:flex;flex-direction:column;justify-content:space-between}
+      .about-quote{font:700 28px/1.35 'Manrope';letter-spacing:-1px}
+      .about-tag{font-size:12px;color:#5d55ec;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+      .about-copy p{color:var(--muted);line-height:1.85;font-size:15px}
+      .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}
+      .feature{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700}
+      .check{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#e5f9ef;color:#159b6e;font-size:13px}
+      .contact{padding:0 0 100px}
+      .contact-box{border-radius:26px;background:linear-gradient(120deg,#635bff,#817aff);padding:55px 60px;color:white;display:flex;align-items:center;justify-content:space-between;gap:35px;overflow:hidden;position:relative}
+      .contact-box:after{content:'';position:absolute;width:300px;height:300px;border:1px solid #ffffff30;border-radius:50%;right:20%;top:-190px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}
+      .contact-box h2{max-width:600px;margin:0 0 12px}
+      .contact-box p{color:#e0deff;margin:0;line-height:1.7}
+      .contact-box .button{background:white;color:#5149e7;box-shadow:none;white-space:nowrap;position:relative;z-index:1}
+      footer{border-top:1px solid var(--line);padding:27px 0;color:#8a90a5;font-size:12px}
+      .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+      .footer-brand{font:800 14px 'Manrope';color:var(--ink)}
+      .footer-links{display:flex;gap:20px}
+      :focus-visible{outline:3px solid #a9f4d0;outline-offset:3px}
+      @media(max-width:900px){.hero-grid{gap:30px}.services-grid{grid-template-columns:1fr 1fr}.process-grid{grid-template-columns:1fr 1fr}.about-grid{gap:35px}}
+      @media(max-width:680px){
+        .wrap{width:min(100% - 36px,520px)}.site-header{height:70px}.menu-toggle{display:block}
+        .nav-links{display:none;position:absolute;top:69px;left:0;right:0;padding:20px 24px 24px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:18px}
+        .nav-links.open{display:flex}.nav-links .nav-cta{text-align:center}
+        .hero{padding:65px 0 60px}.hero-grid{grid-template-columns:1fr;gap:40px}h1{font-size:44px}
+        .hero-copy{font-size:15px}.visual-frame{padding:12px;border-radius:22px}.float-card{right:-5px;bottom:12px}
+        .trust-inner{justify-content:center}.trust-label{width:100%;text-align:center}.trust-item{font-size:13px}
+        .section{padding:72px 0}.section-head{margin-bottom:32px}.services-grid{grid-template-columns:1fr}.service-image{height:205px}
+        .process-grid{grid-template-columns:1fr 1fr;gap:30px 20px}.about-grid{grid-template-columns:1fr;gap:25px}.about-panel{min-height:250px}
+        .feature-list{grid-template-columns:1fr}.contact{padding-bottom:70px}.contact-box{padding:35px 25px;display:block}
+        .contact-box .button{margin-top:25px}.footer-inner{flex-direction:column;text-align:center}.footer-links{justify-content:center}
+      }
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Navegación principal">
+        <a class="brand" href="#inicio" aria-label="Nexo Studio, inicio"><span class="brand-mark">N</span>NEXO STUDIO</a>
+        <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+        <div class="nav-links" id="nav-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#nosotros">Nosotros</a>
+          <a class="nav-cta" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="eyebrow">ESTRATEGIA · DISEÑO · TECNOLOGÍA</span>
+            <h1>Tu negocio merece una <span class="gradient">gran experiencia digital.</span></h1>
+            <p class="hero-copy">Diseñamos y desarrollamos sitios web profesionales que combinan estética, velocidad y estrategia para ayudarte a destacar en internet.</p>
+            <div class="hero-actions">
+              <a class="button" href="#contacto">Impulsa tu proyecto <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#servicios">Explorar servicios <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="visual-frame">
+              <img src={`${base}images/web-design.svg`} alt="Vista ilustrada de una interfaz web moderna" width="640" height="440" fetchpriority="high" />
+            </div>
+            <div class="float-card"><span class="float-icon">✓</span><span><strong>Hecho para crecer</strong><small>Diseño + tecnología</small></span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust">
+        <div class="wrap trust-inner">
+          <span class="trust-label">Tecnología con propósito</span>
+          <span class="trust-item">DISEÑO UI/UX</span><span class="trust-item">ASTRO</span><span class="trust-item">SEO READY</span><span class="trust-item">RESPONSIVE</span>
+        </div>
+      </div>
+
+      <section class="section" id="servicios">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">Lo que hacemos</span>
+            <h2>Soluciones digitales para avanzar.</h2>
+            <p class="section-intro">Cada proyecto necesita una combinación distinta de estrategia, diseño y desarrollo. Estos son los pilares de nuestro trabajo.</p>
+          </div>
+          <div class="services-grid">
+            {services.map((service) => (
+              <article class="service-card">
+                <div class="service-image"><img src={service.image} alt={service.alt} width="640" height="440" loading="lazy" /></div>
+                <span class="service-number">{service.number} / SERVICIO</span>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section process" id="proceso">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">Nuestro proceso</span>
+            <h2>De la idea a una web que funciona.</h2>
+            <p class="section-intro">Un proceso transparente y colaborativo para que sepas qué estamos construyendo y por qué.</p>
+          </div>
+          <div class="process-grid">
+            <article class="step"><span class="step-num">01 — DESCUBRIR</span><h3>Entendemos tu negocio</h3><p>Definimos objetivos, audiencia, funcionalidades y prioridades del proyecto.</p></article>
+            <article class="step"><span class="step-num">02 — DISEÑAR</span><h3>Planeamos la experiencia</h3><p>Organizamos el contenido y damos forma a una interfaz intuitiva y coherente.</p></article>
+            <article class="step"><span class="step-num">03 — CONSTRUIR</span><h3>Desarrollamos tu web</h3><p>Implementamos un sitio responsive, optimizado y preparado para crecer.</p></article>
+            <article class="step"><span class="step-num">04 — LANZAR</span><h3>Publicamos y mejoramos</h3><p>Revisamos el resultado, te orientamos y dejamos lista la base para evolucionar.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="nosotros">
+        <div class="wrap about-grid">
+          <div class="about-panel">
+            <span class="about-tag">Nuestra filosofía</span>
+            <div class="about-quote">“La tecnología debe hacer simple lo que importa.”</div>
+            <span class="about-tag">Digital, con intención.</span>
+          </div>
+          <div class="about-copy">
+            <span class="kicker">Por qué elegirnos</span>
+            <h2>Una web bonita es el comienzo. Una web útil hace la diferencia.</h2>
+            <p>Combinamos diseño centrado en el usuario con desarrollo moderno para crear experiencias digitales rápidas, accesibles y fáciles de navegar. Trabajamos con objetivos claros y decisiones técnicas que aportan valor a largo plazo.</p>
+            <div class="feature-list">
+              <div class="feature"><span class="check">✓</span> Diseño adaptable</div>
+              <div class="feature"><span class="check">✓</span> Código optimizado</div>
+              <div class="feature"><span class="check">✓</span> SEO técnico inicial</div>
+              <div class="feature"><span class="check">✓</span> Comunicación clara</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contacto">
+        <div class="wrap">
+          <div class="contact-box">
+            <div>
+              <h2>¿Listo para llevar tu proyecto a internet?</h2>
+              <p>Cuéntanos qué tienes en mente. El siguiente paso puede empezar con una conversación.</p>
+            </div>
+            <a class="button" href="mailto:hola@tudominio.com?subject=Consulta%20sobre%20desarrollo%20web">Solicitar una propuesta <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span class="footer-brand">NEXO STUDIO</span>
+        <span>© {year} Nexo Studio. Todos los derechos reservados.</span>
+        <div class="footer-links"><a href="#inicio">Volver arriba ↑</a><a href="mailto:hola@tudominio.com">Contacto</a></div>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector('.menu-toggle');
+      const links = document.querySelector('#nav-links');
+      toggle?.addEventListener('click', () => {
+        const isOpen = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+      });
+      links?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        links.classList.remove('open');
+        toggle?.setAttribute('aria-expanded', 'false');
+        toggle?.setAttribute('aria-label', 'Abrir menú');
+      }));
+    </script>
+  </body>
+</html>
