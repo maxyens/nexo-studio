@@ -1,12 +1,32 @@
 ---
-const services = [
-  { number: '01', title: 'Diseño web UI/UX', description: 'Interfaces modernas, claras y centradas en las personas. Diseñamos experiencias que transmiten confianza y convierten visitas en oportunidades.', image: `${base}images/web-design.svg`, alt: 'Ilustración de diseño de una página web' },
-  { number: '02', title: 'Desarrollo web', description: 'Sitios rápidos, adaptables y fáciles de mantener. Construimos desde landing pages hasta sitios corporativos con tecnología moderna.', image: `${base}images/development.svg`, alt: 'Ilustración de código y desarrollo web' },
-  { number: '03', title: 'SEO y optimización', description: 'Una base técnica sólida para buscadores: estructura semántica, metadatos, rendimiento, accesibilidad y buenas prácticas.', image: `${base}images/seo.svg`, alt: 'Ilustración de analítica y posicionamiento SEO' },
-];
-const year = new Date().getFullYear();
 const base = import.meta.env.BASE_URL;
-const siteUrl = `https://TU-USUARIO.github.io${base}`;
+const year = new Date().getFullYear();
+
+const siteUrl = `https://maxyens.github.io${base}`;
+
+const services = [
+  {
+    number: '01',
+    title: 'Diseño web UI/UX',
+    description: 'Interfaces modernas, claras y centradas en las personas. Diseñamos experiencias que transmiten confianza y convierten visitas en oportunidades.',
+    image: `${base}images/web-design.svg`,
+    alt: 'Ilustración de diseño de una página web'
+  },
+  {
+    number: '02',
+    title: 'Desarrollo web',
+    description: 'Sitios rápidos, adaptables y fáciles de mantener. Construimos desde landing pages hasta sitios corporativos con tecnología moderna.',
+    image: `${base}images/development.svg`,
+    alt: 'Ilustración de código y desarrollo web'
+  },
+  {
+    number: '03',
+    title: 'SEO y optimización',
+    description: 'Una base técnica sólida para buscadores: estructura semántica, metadatos, rendimiento, accesibilidad y buenas prácticas.',
+    image: `${base}images/seo.svg`,
+    alt: 'Ilustración de analítica y posicionamiento SEO'
+  }
+];
 ---
 <!doctype html>
 <html lang="es">
@@ -23,7 +43,7 @@ const siteUrl = `https://TU-USUARIO.github.io${base}`;
     <meta property="og:title" content="Nexo Studio | Diseño y desarrollo web profesional" />
     <meta property="og:description" content="Creamos experiencias digitales modernas, rápidas y preparadas para crecer." />
     <meta property="og:url" content={siteUrl} />
-    <meta property="og:image" content={`${siteUrl}/images/web-design.svg`} />
+    <meta property="og:image" content={`${siteUrl}images/web-design.svg`} />
     <title>Nexo Studio | Diseño y desarrollo web profesional</title>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
